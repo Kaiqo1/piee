@@ -30,6 +30,11 @@ jobs:
       - name: Build web app
         run: python -m pygbag --build .
 
+      - name: Bundle BrowserFS locally
+        run: |
+          curl -L --fail https://unpkg.com/browserfs@2.0.0/dist/browserfs.min.js -o build/web/browserfs.min.js
+          sed -i 's#https://unpkg.com/browserfs@2.0.0/dist/browserfs.min.js#./browserfs.min.js#' build/web/index.html
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
