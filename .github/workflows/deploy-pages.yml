@@ -24,8 +24,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pygbag
-        run: python -m pip install pygbag
+      - name: Install Pygbag and app dependencies
+        run: python -m pip install pygbag pygame-ce numpy
 
       - name: Build web app
         run: python -m pygbag --build .
